@@ -153,13 +153,13 @@
   };
   iloader = {
     pname = "iloader";
-    version = "v2.4.2";
+    version = "v2.4.3";
     src = fetchFromGitHub {
       owner = "nab138";
       repo = "iloader";
-      rev = "v2.4.2";
+      rev = "v2.4.3";
       fetchSubmodules = false;
-      sha256 = "sha256-DGVkq/XEfHYqNtrn/oc4nGQA9Z4dk1iz7hF4EaHxfSo=";
+      sha256 = "sha256-nWSp1CyeLXl5tFQaQwgolgihtGWELkZx1X5wqhdHu2k=";
     };
   };
   jdownloader2 = {
