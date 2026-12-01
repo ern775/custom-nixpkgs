@@ -1,8 +1,8 @@
 diff --git a/CMakeLists.txt b/CMakeLists.txt
-index 7b3ed95..f373e50 100644
+index 6a82bc688..1420814a1 100644
 --- a/CMakeLists.txt
 +++ b/CMakeLists.txt
-@@ -230,7 +230,7 @@ set(Launcher_ENABLE_JAVA_DOWNLOADER_DEFAULT ON)
+@@ -241,7 +241,7 @@ set(Launcher_ENABLE_JAVA_DOWNLOADER_DEFAULT ON)
  # differing Linux/BSD/etc distributions. Downstream packagers should be explicitly opt-ing into this
  # feature if they know it will work with their distribution.
  if(UNIX AND NOT APPLE)
@@ -12,7 +12,7 @@ index 7b3ed95..f373e50 100644
  
  # Java downloader
 diff --git a/launcher/LaunchController.cpp b/launcher/LaunchController.cpp
-index 2b88233..b76b38e 100644
+index d52a2a14c..28d8c18a5 100644
 --- a/launcher/LaunchController.cpp
 +++ b/launcher/LaunchController.cpp
 @@ -39,6 +39,7 @@
@@ -23,7 +23,7 @@ index 2b88233..b76b38e 100644
  
  #include "net/NetUtils.h"
  #include "ui/InstanceWindow.h"
-@@ -92,120 +93,43 @@ void LaunchController::decideAccount()
+@@ -93,120 +94,43 @@ void LaunchController::decideAccount()
          m_accountToUse = accounts->at(instanceAccountIndex);
      }
  
@@ -127,7 +127,7 @@ index 2b88233..b76b38e 100644
 -    if (state == AccountState::Working) {
 -        // refresh is in progress, we need to wait for it to finish to proceed.
 -        ProgressDialog progDialog(m_parentWidget);
--        progDialog.setSkipButton(true, tr("Abort"));
+-        progDialog.showSkipButton();
 -
 -        // TODO: this relies on tasks' synchronous signal dispatching nature
 -        // TODO: meaning currentTask can't complete and become null while this code is running
@@ -172,7 +172,7 @@ index 2b88233..b76b38e 100644
  }
  
  bool LaunchController::askPlayDemo() const
-@@ -279,6 +203,12 @@ void LaunchController::login()
+@@ -280,6 +204,12 @@ void LaunchController::login()
  {
      decideAccount();
  
@@ -185,18 +185,11 @@ index 2b88233..b76b38e 100644
      LaunchDecision decision = decideLaunchMode();
      while (decision == LaunchDecision::Undecided) {
          decision = decideLaunchMode();
-@@ -496,4 +426,4 @@ bool LaunchController::abort()
-         return m_launcher->abort();
-     }
-     return false;
--}
-+}
-\ No newline at end of file
 diff --git a/launcher/minecraft/MinecraftInstance.cpp b/launcher/minecraft/MinecraftInstance.cpp
-index 8e98a2e..3c2becc 100644
+index 974fd7587..29cab0f28 100644
 --- a/launcher/minecraft/MinecraftInstance.cpp
 +++ b/launcher/minecraft/MinecraftInstance.cpp
-@@ -572,6 +572,10 @@ QStringList MinecraftInstance::javaArguments()
+@@ -593,6 +593,10 @@ QStringList MinecraftInstance::javaArguments()
      QStringList args;
  
      args << "-Duser.language=en";
@@ -208,10 +201,10 @@ index 8e98a2e..3c2becc 100644
      // custom args go first. we want to override them if we have our own here.
      args.append(extraArguments());
 diff --git a/launcher/minecraft/auth/AccountList.cpp b/launcher/minecraft/auth/AccountList.cpp
-index 418ba98..125f2e2 100644
+index 4077fda59..32b48df57 100644
 --- a/launcher/minecraft/auth/AccountList.cpp
 +++ b/launcher/minecraft/auth/AccountList.cpp
-@@ -591,12 +591,7 @@ void AccountList::setListFilePath(QString path, bool autosave)
+@@ -571,12 +571,7 @@ void AccountList::setListFilePath(QString path, bool autosave)
  
  bool AccountList::anyAccountIsValid()
  {
@@ -226,7 +219,7 @@ index 418ba98..125f2e2 100644
  
  void AccountList::fillQueue()
 diff --git a/launcher/minecraft/auth/MinecraftAccount.h b/launcher/minecraft/auth/MinecraftAccount.h
-index 2460870..8b6b003 100644
+index 24608701d..8b6b00358 100644
 --- a/launcher/minecraft/auth/MinecraftAccount.h
 +++ b/launcher/minecraft/auth/MinecraftAccount.h
 @@ -116,7 +116,7 @@ class MinecraftAccount : public QObject, public Usable {
@@ -239,7 +232,7 @@ index 2460870..8b6b003 100644
      bool hasProfile() const { return data.profileId().size() != 0; }
  
 diff --git a/launcher/ui/pages/global/AccountListPage.cpp b/launcher/ui/pages/global/AccountListPage.cpp
-index 06c40f1..0781a4b 100644
+index 270ad977c..13845831f 100644
 --- a/launcher/ui/pages/global/AccountListPage.cpp
 +++ b/launcher/ui/pages/global/AccountListPage.cpp
 @@ -55,7 +55,7 @@ AccountListPage::AccountListPage(QWidget* parent) : QMainWindow(parent), ui(new
