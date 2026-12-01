@@ -212,13 +212,13 @@
   };
   prismlauncher = {
     pname = "prismlauncher";
-    version = "11.1.1";
+    version = "12.0.0";
     src = fetchFromGitHub {
       owner = "PrismLauncher";
       repo = "PrismLauncher";
-      rev = "11.1.1";
+      rev = "12.0.0";
       fetchSubmodules = false;
-      sha256 = "sha256-vSCiCDatoRnA1vpqLDuelC/2cBCKp+fXGT/O0DYjHuk=";
+      sha256 = "sha256-+a6KG47bjzExzImkAVWj6wLnERwaMyAraEkp4YxfpOo=";
     };
   };
   proton-cachyos-x86_64-v3 = {
