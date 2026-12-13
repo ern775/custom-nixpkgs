@@ -79,11 +79,11 @@
         ]
       },
       "locked": {
-        "lastModified": 1797159009,
-        "narHash": "sha256-Rq635rKyg9msGBQkWXd1hBe0F+Mn26dDHcMJMaM0QRc=",
+        "lastModified": 1797166047,
+        "narHash": "sha256-Fc+4YbcpP9PRmjEoAGJMcvnDYaYIA0HYsd5jlP4JM5c=",
         "owner": "ern775",
         "repo": "nixon-umu",
-        "rev": "b2af0607e195c140f5e7c6165b0b04eb853d63c5",
+        "rev": "e4ed94cc3b6444a663e8e7d72a755bdf9d9c12bd",
         "type": "github"
       },
       "original": {
