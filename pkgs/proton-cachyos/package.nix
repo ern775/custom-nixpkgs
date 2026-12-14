@@ -9,9 +9,9 @@
 
 let
   # Used to set folder name of tool
-  folderName = if variant == "base" then "proton-cachyos" else "proton-cachyos-${variant}";
+  folderName = if variant == "base" then "Proton-CachyOS" else "Proton-CachyOS-${variant}";
   # Used to set display name of tool in Steam
-  steamName = if variant == "base" then "Proton CachyOS" else "Proton CachyOS ${variant}";
+  steamName = if variant == "base" then "Proton-CachyOS" else "Proton-CachyOS-${variant}";
 
 in
 stdenvNoCC.mkDerivation {
