@@ -75,10 +75,10 @@
   };
   ge-proton = {
     pname = "ge-proton";
-    version = "11-18";
+    version = "11-19";
     src = fetchurl {
-      url = "https://github.com/GloriousEggroll/proton-ge-custom/releases/download/GE-Proton11-18/GE-Proton11-18-x86_64.tar.gz";
-      sha256 = "sha256-EmznrAZf7ZojnhGQ5RjQZduS3dYu83rbsH1MT3eiIc4=";
+      url = "https://github.com/GloriousEggroll/proton-ge-custom/releases/download/GE-Proton11-19/GE-Proton11-19-x86_64.tar.gz";
+      sha256 = "sha256-hPipBrO/BZdIkFDdxwnyBboTZo3r60EuJskhZ1uHf58=";
     };
   };
   gecit = {
