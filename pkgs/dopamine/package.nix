@@ -7,27 +7,13 @@
   python3,
   xcodebuild,
   importNpmLock,
-  applyPatches,
 }:
 buildNpmPackage (finalAttrs: {
   pname = "dopamine";
   inherit (source) src;
   version = lib.replaceStrings [ "v" ] [ "" ] source.version;
 
-  patches = [
-    # register-scheme contains install scripts, but has no lockfile
-    ./remove-register-scheme.patch
-
-    # fixes node-addon-api errors with aarch64-darwin
-    ./update-node-addon-api.patch
-
-    # bump better-sqlite3 to work with newer electron
-    ./bump-better-sqlite3.patch
-  ];
-
-  npmDeps = importNpmLock {
-    npmRoot = applyPatches { inherit (finalAttrs) src patches; };
-  };
+  npmDeps = importNpmLock { npmRoot = finalAttrs.src; };
 
   npmConfigHook = importNpmLock.npmConfigHook;
 
@@ -38,49 +24,38 @@ buildNpmPackage (finalAttrs: {
 
   env.ELECTRON_SKIP_BINARY_DOWNLOAD = "1";
 
+  preBuild = ''
+    # build better-sqlite3 against electron headers
+    export npm_config_nodedir="${electron.headers}"
+    npm run build-release --prefix node_modules/better-sqlite3
+
+    # reduce better-sqlite3 size
+    pushd node_modules/better-sqlite3
+    rm -rf prebuilds src deps build/{deps,Release/{.deps,obj,obj.target,test_extension.node}}
+    popd
+  '';
+
   buildPhase = ''
     runHook preBuild
 
-    # build better-sqlite3 from source
-    pushd node_modules/better-sqlite3
-    rm -rf prebuilds
-    ../.bin/node-gyp rebuild --release --nodedir="${electron.headers}"
-
-    # reduce better-sqlite3 size
-    rm -rf src deps build/{deps,Release/{.deps,obj,obj.target,test_extension.node}}
-    popd
-
-    npm run build:prod
+    npm run build:prod -- --progress=false
 
     # otherwise angular uses up ~150MB space
     rm -rf .angular
 
-    ${
-      if stdenv.hostPlatform.isDarwin then
-        ''
-          cp -r ${electron.dist}/Electron.app ./
-          find ./Electron.app -name 'Info.plist' -exec chmod +rw {} \;
+    ${lib.optionalString stdenv.hostPlatform.isDarwin ''
+      cp -r ${electron.dist}/Electron.app ./
+      find ./Electron.app -name 'Info.plist' -exec chmod +rw {} \;
+    ''}
 
-          npm exec electron-builder -- \
-            --dir \
-            -c.npmRebuild=false \
-            -c.mac.identity=null \
-            -c.electronDist=./ \
-            -c.electronVersion=${electron.version} \
-            -c.extraMetadata.version=v${finalAttrs.version} \
-            --config electron-builder.config.js
-        ''
-      else
-        ''
-          npm exec electron-builder -- \
-            --dir \
-            -c.npmRebuild=false \
-            -c.electronDist=${electron.dist} \
-            -c.electronVersion=${electron.version} \
-            -c.extraMetadata.version=v${finalAttrs.version} \
-            --config electron-builder.config.js
-        ''
-    }
+    npm exec electron-builder -- \
+      --dir \
+      -c.npmRebuild=false \
+      -c.electronDist=${if stdenv.hostPlatform.isDarwin then "./" else electron.dist} \
+      -c.electronVersion=${electron.version} \
+      -c.extraMetadata.version=v${finalAttrs.version} \
+      ${lib.optionalString stdenv.hostPlatform.isDarwin "-c.mac.identity=null"} \
+      --config electron-builder.config.js
 
     runHook postBuild
   '';
