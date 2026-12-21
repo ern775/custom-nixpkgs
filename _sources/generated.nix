@@ -44,13 +44,13 @@
   };
   dopamine = {
     pname = "dopamine";
-    version = "v3.0.12";
+    version = "v3.0.13";
     src = fetchFromGitHub {
       owner = "digimezzo";
       repo = "dopamine";
-      rev = "v3.0.12";
+      rev = "v3.0.13";
       fetchSubmodules = false;
-      sha256 = "sha256-hgmUbxYu0/5ZNpo9IDCjHmnbqAIz19m1QXo/IUchWDI=";
+      sha256 = "sha256-3Llxe2UXJip+5Y/tziUFtQU8l/yOubUcyHE/uhaVnKI=";
     };
   };
   dw-proton = {
