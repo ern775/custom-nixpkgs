@@ -118,13 +118,13 @@
   };
   handbrake-rev = {
     pname = "handbrake-rev";
-    version = "9eb6c936803e8b071035b1a77662cb0db58441ea";
+    version = "d565485a636f021ae0807b0fa9ad765feac35bd3";
     src = fetchFromGitHub {
       owner = "HandBrake";
       repo = "HandBrake";
-      rev = "9eb6c936803e8b071035b1a77662cb0db58441ea";
+      rev = "d565485a636f021ae0807b0fa9ad765feac35bd3";
       fetchSubmodules = false;
-      sha256 = "sha256-f4kBFeW1yVFLlXGAimWsZx+9PKlgR6xrXUZG+CBh28A=";
+      sha256 = "sha256-ze0vYDqnyNk+rrN6GaycY9SL8LUJcAI+YWLcked7GPs=";
     };
   };
   hp-omen-wmi = {
