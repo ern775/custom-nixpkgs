@@ -41,7 +41,6 @@ rec {
   };
   handbrake = pkgs.callPackage ./pkgs/handbrake/package.nix {
     source = nvSources.handbrake;
-    rev = nvSources.handbrake-rev.version;
   };
   hp-wmi-fan-and-backlight-control =
     pkgs.linuxPackages.callPackage ./pkgs/hp-wmi-fan-and-backlight-control/package.nix

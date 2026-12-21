@@ -1,202 +1,128 @@
-# Upstream distributes HandBrake with bundle of according versions of libraries
-# and patches to them. This derivation patches HandBrake to use Nix closure
-# dependencies.
-#
-# NOTE: 2019-07-19: This derivation does not currently support the native macOS
-# GUI--it produces the "HandbrakeCLI" CLI version only. In the future it would
-# be nice to add the native GUI (and/or the GTK GUI) as an option too, but that
-# requires invoking the Xcode build system, which is non-trivial for now.
-
+# HandBrake bundles patched copies of some libraries. They are rebuilt here
+# from nixpkgs with the same versions and patches as upstream's contrib/.
 {
-  autoAddDriverRunpath,
-  stdenv,
   lib,
-  applyPatches,
+  stdenv,
   source,
-  rev,
-  fetchFromGitHub,
-  fetchFromGitLab,
-  fetchpatch2,
-  # For tests
-  testers,
-  runCommand,
   fetchurl,
-  # Main build tools
-  pkg-config,
+  writeText,
+  autoAddDriverRunpath,
+
+  # Build tools
   autoconf,
   automake,
   libtool,
   m4,
-  xz,
+  pkg-config,
   python3,
-  numactl,
-  writeText,
-  # Processing, video codecs, containers
-  ffmpeg_8-full,
-  nv-codec-headers,
-  libogg,
-  x264,
-  x265,
-  libvpx,
-  libtheora,
-  dav1d,
-  zimg,
+
+  # Libraries patched by HandBrake
+  ffmpeg_9-full,
   svt-av1,
-  # Codecs, audio
-  libopus,
+  x265,
+
+  # Video and containers
+  dav1d,
+  libjpeg_turbo,
+  libogg,
+  libtheora,
+  libvpx,
+  nv-codec-headers-13,
+  x264,
+  zimg,
+
+  # Audio
   lame,
+  libopus,
   libvorbis,
-  a52dec,
   speex,
-  libsamplerate,
-  # Text processing
-  libiconv,
-  fribidi,
+  useFdk ? false,
+  fdk_aac,
+
+  # Text and subtitles
   fontconfig,
   freetype,
+  fribidi,
+  harfbuzz,
   libass,
+  libiconv,
+
+  # Optical media
+  libbluray,
+  libdvdcss,
+  libdvdnav,
+  libdvdread,
+  libudfread,
+
+  # Other
   jansson,
   libxml2,
-  harfbuzz,
-  libjpeg_turbo,
-  # Optical media
-  libdvdread,
-  libdvdnav,
-  libdvdcss,
-  libbluray,
-  # GTK
-  # NOTE: 2019-07-19: The gtk3 package has a transitive dependency on dbus,
-  # which in turn depends on systemd. systemd is not supported on Darwin, so
-  # for now we disable GTK GUI support on Darwin. (It may be possible to remove
-  # this restriction later.)
+  numactl,
+  xz,
+
+  # GTK GUI
   useGtk ? !stdenv.hostPlatform.isDarwin,
-  appstream,
-  desktop-file-utils,
+  gettext,
+  glib,
+  gst_all_1,
+  gtk4,
+  hicolor-icon-theme,
   meson,
   ninja,
   wrapGAppsHook4,
-  intltool,
-  glib,
-  gtk4,
-  libappindicator,
-  libnotify,
-  gst_all_1,
-  dbus-glib,
-  udev,
-  libgudev,
-  hicolor-icon-theme,
-  # FDK
-  useFdk ? false,
-  fdk_aac,
+
+  # Tests
+  runCommand,
+  testers,
 }:
 
 let
-  inherit (source) version;
-  src = applyPatches {
-    src = fetchFromGitHub {
-      owner = source.src.owner;
-      repo = source.src.repo;
-      inherit rev;
-      hash = source.src.hash;
-    };
+  inherit (source) src version;
+  inherit (lib) optional optionals optionalString;
 
-    patches = [
-      # Update x265 submodule to v4.2, drop in next release
-      (fetchpatch2 {
-        url = "https://github.com/HandBrake/HandBrake/commit/432514bf839e7280511e4a7afc35fb4868ef4d0b.patch";
-        excludes = [
-          "contrib/x265/module.defs"
-          "contrib/x265_8bit/module.defs"
-          "contrib/x265_10bit/module.defs"
-          "contrib/x265_12bit/module.defs"
-        ];
-        hash = "sha256-xwIY1pO9mKbrQFjQCENuvntIoiZTHeUVg8axrl3zxxo=";
-      })
-      # Update ffmpeg to v8.1.2, drop if backported
-      (fetchpatch2 {
-        url = "https://github.com/HandBrake/HandBrake/commit/02b704c5cf2e73d227fbb5be151501b232b0e5f2.patch?full_index=1";
-        excludes = [
-          "contrib/ffmpeg/module.defs"
-        ];
-        hash = "sha256-fSfLXH+aRwVv9BrDT1oNBHD2VUbAnN3jVu3CJeoaAKg=";
-      })
-    ];
-  };
+  applyContribPatches = name: dir: ''
+    for p in ${src}/contrib/${name}/*.patch; do
+      patch -d ${dir} -p1 < "$p"
+    done
+  '';
 
-  # Handbrake maintains a set of ffmpeg patches. In particular, these
-  # patches are required for subtitle timing to work correctly. See:
-  # https://github.com/HandBrake/HandBrake/issues/4029
-  # base ffmpeg version is specified in:
-  # https://github.com/HandBrake/HandBrake/blob/master/contrib/ffmpeg/module.defs
-  ffmpeg-hb = ffmpeg_8-full.overrideAttrs (old: {
-    version = "8.1.2";
+  ffmpeg-hb = ffmpeg_9-full.overrideAttrs (old: {
+    version = "9.1";
     src = fetchurl {
-      url = "https://ffmpeg.org/releases/ffmpeg-8.1.2.tar.bz2";
-      hash = "sha256-tJJb1EEeZUrTiEvI2hhgsNhgvWSpWhciDeSM/NXwqFk=";
+      url = "https://ffmpeg.org/releases/ffmpeg-9.1.tar.bz2";
+      hash = "sha256-G6l48hqc3zUGqYr7a0EPYsQqciWwiVL/Q3IEFW3+e+8=";
     };
-    patches = (old.patches or [ ]) ++ [
-      "${src}/contrib/ffmpeg/A01-mov-read-name-track-tag-written-by-movenc.patch"
-      "${src}/contrib/ffmpeg/A02-movenc-write-3gpp-track-titl-tag.patch"
-      "${src}/contrib/ffmpeg/A03-mov-read-3gpp-udta-tags.patch"
-      "${src}/contrib/ffmpeg/A04-movenc-write-3gpp-track-names-tags-for-all-available.patch"
-      "${src}/contrib/ffmpeg/A05-avformat-mov-add-support-audio-fallback-track-ref.patch"
-      "${src}/contrib/ffmpeg/A06-avformat-mov-read-and-write-additional-iTunes-style-.patch"
-      "${src}/contrib/ffmpeg/A07-avformat-movenc-write-iTunEXTC-and-iTunMOVI-metadata.patch"
-      "${src}/contrib/ffmpeg/A08-dvdsubdec-fix-processing-of-partial-packets.patch"
-      "${src}/contrib/ffmpeg/A09-dvdsubdec-return-number-of-bytes-used.patch"
-      "${src}/contrib/ffmpeg/A10-dvdsubdec-use-pts-of-initial-packet.patch"
-      "${src}/contrib/ffmpeg/A11-dvdsubdec-add-an-option-to-output-subtitles-with-emp.patch"
-      "${src}/contrib/ffmpeg/A12-ccaption_dec-fix-pts-in-real_time-mode.patch"
-      "${src}/contrib/ffmpeg/A13-avformat-matroskaenc-return-error-if-aac-extradata-c.patch"
-      "${src}/contrib/ffmpeg/A14-Expose-the-unmodified-Dolby-Vision-RPU-T35-buffers.patch"
-      "${src}/contrib/ffmpeg/A15-lavc-pgssubdec-Add-graphic-plane-and-cropping.patch"
-      "${src}/contrib/ffmpeg/A16-libavcodec-qsvenc.c-update-has_b_frames-value-after-.patch"
-      "${src}/contrib/ffmpeg/A17-qsv-enable-av1-scc.patch"
-      "${src}/contrib/ffmpeg/A18-fixed-BT2020-BT709-conversion-via-VPP.patch"
-      "${src}/contrib/ffmpeg/A19-videotoolbox-disable-H.264-10-bit-on-Intel-macOS-it-.patch"
-      "${src}/contrib/ffmpeg/A20-videotoolbox-speedup-decoding.patch"
-      "${src}/contrib/ffmpeg/A21-Revert-avcodec-amfenc-GPU-driver-version-check.patch"
-      "${src}/contrib/ffmpeg/A22-fix-d3d11-static-pool-size-error.patch"
-      "${src}/contrib/ffmpeg/A23-movenc-set-the-chapters-track-language-to-the-same-a.patch"
-      "${src}/contrib/ffmpeg/A24-movenc-use-version-2-audio-descriptor-for-2-channels.patch"
-      "${src}/contrib/ffmpeg/A26-avformat-movenc-fix-mov_create_dvd_sub_decoder_speci.patch"
-    ];
+    # FFmpeg 9.1 has no OpenGL output
+    configureFlags = lib.subtractLists [ "--enable-opengl" "--disable-opengl" ] old.configureFlags;
+    # openapv is fixed upstream, and HandBrake doesn't need the Chromium API
+    patches = lib.filter (
+      p:
+      let
+        name = p.name or "";
+      in
+      !(lib.hasInfix "openapv" name || lib.hasInfix "first_dts" name)
+    ) old.patches;
+    postPatch = (old.postPatch or "") + applyContribPatches "ffmpeg" ".";
+  });
+
+  svt-av1-hb = svt-av1.overrideAttrs (old: {
+    version = "4.3.1";
+    src = fetchurl {
+      url = "https://github.com/HandBrake/HandBrake-contribs/releases/download/contribs2/SVT-AV1-4.3.1.tar.gz";
+      hash = "sha256-rZT0gct0ghrxg/N/RTP8UjJLdv+9mOx3I+KCurDPn8Q=";
+    };
+    postPatch = (old.postPatch or "") + applyContribPatches "svt-av1" ".";
   });
 
   x265-hb = x265.overrideAttrs (old: {
-    version = "4.2";
-    sourceRoot = "x265_4.2/source";
+    version = "4.4";
     src = fetchurl {
-      url = "https://bitbucket.org/multicoreware/x265_git/downloads/x265_4.2.tar.gz";
-      hash = "sha256-QLHqBFPgMJ8OupNODd9TP49ilZZmeeiJTo8cHI1eEhA=";
+      url = "https://github.com/Multicorewareinc/x265/releases/download/4.4/x265_4.4.tar.gz";
+      hash = "sha256-szsYE1GwBJlMwCqStNJPOJwtZmyvXtuKlqQ0IuCYmu4=";
     };
-    # nixpkgs' x265 sourceRoot is x265-.../source whereas handbrake's x265 patches
-    # are written with respect to the parent directory instead of that source directory.
-    # patches which don't cleanly apply are commented out.
-    postPatch = (old.postPatch or "") + ''
-      pushd ..
-        for p in ${src}/contrib/x265/*.patch; do
-          patch -p1 < "$p"
-        done
-      popd
-    '';
-  });
-
-  svt-av1-hb = svt-av1.overrideAttrs (old: rec {
-    version = "4.1.0";
-    src = fetchFromGitLab {
-      owner = "AOMediaCodec";
-      repo = "SVT-AV1";
-      tag = "v${version}";
-      hash = "sha256-NPJG1SsRlG9kGtUwdJa/uP6DAtF09nCctzeorrvjAhQ=";
-    };
-    postPatch = (old.postPatch or "") + ''
-      pushd ..
-        for p in ${src}/contrib/svt-av1/*.patch; do
-          patch -p1 < "$p"
-        done
-      popd
-    '';
+    sourceRoot = "x265_4.4/source";
+    patches = [ ];
+    postPatch = (old.postPatch or "") + applyContribPatches "x265" "..";
   });
 
   versionFile = writeText "version.txt" ''
@@ -210,150 +136,126 @@ let
     REMOTE=${src.meta.homepage}.git
     DATE=1970-01-01 00:00:01 +0000
   '';
+in
+stdenv.mkDerivation (finalAttrs: {
+  pname = "handbrake";
+  inherit version src;
 
-  inherit (lib)
-    optional
-    optionals
-    optionalString
-    ;
+  postPatch = ''
+    install -Dm444 ${versionFile} version.txt
 
-  self = stdenv.mkDerivation rec {
-    pname = "handbrake";
-    inherit version src;
+    patchShebangs scripts
 
-    postPatch = ''
-      install -Dm444 ${versionFile} ${versionFile.name}
+    substituteInPlace libhb/hb.c \
+      --replace-fail 'return hb_version;' 'return "${version}";'
 
-      patchShebangs scripts
-      patchShebangs gtk/data/
+    # Use nixpkgs dependencies instead of contrib
+    sed -i '/MODULES += contrib/d' make/include/main.defs
+    sed -e 's/^[[:space:]]*\(meson\|ninja\|nasm\)[[:space:]]*= ToolProbe.*$//g' \
+        -e '/    ## Additional library and tool checks/,/    ## MinGW specific library and tool checks/d' \
+        -i make/configure.py
+  ''
+  + optionalString stdenv.hostPlatform.isDarwin ''
+    sed -e '/xcodebuild = ToolProbe/s/abort=.\+)/abort=False)/' -i make/configure.py
+  ''
+  + optionalString useGtk ''
+    patchShebangs gtk/data
 
-      substituteInPlace libhb/hb.c \
-        --replace-fail 'return hb_version;' 'return "${version}";'
+    substituteInPlace gtk/module.rules \
+      --replace-fail '$(MESON.exe)' 'meson' \
+      --replace-fail '$(NINJA.exe)' 'ninja'
+    substituteInPlace gtk/meson.build \
+      --replace-fail "hb_dir / 'libhb', hb_dir / 'contrib/include'" "hb_dir / 'libhb'"
+    substituteInPlace gtk/data/post_install.py \
+      --replace-fail gtk-update-icon-cache gtk4-update-icon-cache
+  '';
 
-      # Force using nixpkgs dependencies
-      sed -i '/MODULES += contrib/d' make/include/main.defs
-      sed -e 's/^[[:space:]]*\(meson\|ninja\|nasm\)[[:space:]]*= ToolProbe.*$//g' \
-          -e '/    ## Additional library and tool checks/,/    ## MinGW specific library and tool checks/d' \
-          -i make/configure.py
-    ''
-    + optionalString stdenv.hostPlatform.isDarwin ''
-      # Prevent the configure script from failing if xcodebuild isn't available,
-      # which it isn't in the Nix context. (The actual build goes fine without
-      # xcodebuild.)
-      sed -e '/xcodebuild = ToolProbe/s/abort=.\+)/abort=False)/' -i make/configure.py
-    ''
-    + optionalString useGtk ''
-      substituteInPlace gtk/module.rules \
-        --replace-fail '$(MESON.exe)' 'meson' \
-        --replace-fail '$(NINJA.exe)' 'ninja' \
-      # Force using nixpkgs dependencies
-      substituteInPlace gtk/meson.build \
-        --replace-fail \
-          "hb_incdirs = include_directories(hb_dir / 'libhb', hb_dir / 'contrib/include')" \
-          "hb_incdirs = include_directories(hb_dir / 'libhb')"
-      substituteInPlace gtk/ghb.spec \
-        --replace-fail "gtk-update-icon-cache" "gtk4-update-icon-cache"
-      substituteInPlace gtk/data/post_install.py \
-        --replace-fail "gtk-update-icon-cache" "gtk4-update-icon-cache"
-    '';
+  nativeBuildInputs = [
+    autoAddDriverRunpath
+    autoconf
+    automake
+    libtool
+    m4
+    pkg-config
+    python3
+  ]
+  ++ optionals useGtk [
+    gettext
+    meson
+    ninja
+    wrapGAppsHook4
+  ];
 
-    nativeBuildInputs = [
-      autoAddDriverRunpath
-      autoconf
-      automake
-      libtool
-      m4
-      pkg-config
-      python3
-    ]
-    ++ optionals useGtk [
-      appstream
-      desktop-file-utils
-      intltool
-      meson
-      ninja
-      wrapGAppsHook4
-    ];
+  buildInputs = [
+    dav1d
+    ffmpeg-hb
+    fontconfig
+    freetype
+    fribidi
+    harfbuzz
+    jansson
+    lame
+    libass
+    libbluray
+    libdvdcss
+    libdvdnav
+    libdvdread
+    libiconv
+    libjpeg_turbo
+    libogg
+    libopus
+    libtheora
+    libudfread
+    libvorbis
+    libvpx
+    libxml2
+    speex
+    svt-av1-hb
+    x264
+    x265-hb
+    xz
+    zimg
+  ]
+  ++ optionals stdenv.hostPlatform.isLinux [
+    numactl
+    nv-codec-headers-13
+  ]
+  ++ optionals useGtk [
+    glib
+    gst_all_1.gst-libav
+    gst_all_1.gst-plugins-bad
+    gst_all_1.gst-plugins-base
+    gst_all_1.gst-plugins-good
+    gst_all_1.gstreamer
+    gtk4
+    hicolor-icon-theme
+  ]
+  ++ optional useFdk fdk_aac;
 
-    buildInputs = [
-      a52dec
-      dav1d
-      ffmpeg-hb
-      fontconfig
-      freetype
-      fribidi
-      harfbuzz
-      jansson
-      lame
-      libass
-      libbluray
-      libdvdcss
-      libdvdnav
-      libdvdread
-      libiconv
-      libjpeg_turbo
-      libogg
-      libopus
-      libsamplerate
-      libtheora
-      libvorbis
-      libvpx
-      libxml2
-      speex
-      svt-av1-hb
-      x264
-      x265-hb
-      xz
-      zimg
-    ]
-    ++ optional (!stdenv.hostPlatform.isDarwin) numactl
-    ++ optionals useGtk [
-      dbus-glib
-      glib
-      gst_all_1.gst-libav
-      gst_all_1.gst-plugins-bad
-      gst_all_1.gst-plugins-base
-      gst_all_1.gst-plugins-good
-      gst_all_1.gstreamer
-      gtk4
-      hicolor-icon-theme
-      libappindicator
-      libgudev
-      libnotify
-      udev
-    ]
-    ++ optional useFdk fdk_aac
-    # NOTE: 2018-12-27: Handbrake supports nv-codec-headers for Linux only,
-    # look at ./make/configure.py search "enable_nvenc"
-    ++ optional stdenv.hostPlatform.isLinux nv-codec-headers;
+  configureFlags = [
+    "--disable-df-fetch"
+    "--disable-df-verify"
+  ]
+  ++ optional (!useGtk) "--disable-gtk"
+  ++ optional useFdk "--enable-fdk-aac"
+  ++ optional stdenv.hostPlatform.isDarwin "--disable-xcode"
+  ++ optional stdenv.hostPlatform.isx86 "--harden";
 
-    configureFlags = [
-      "--disable-df-fetch"
-      "--disable-df-verify"
-    ]
-    ++ optional (!useGtk) "--disable-gtk"
-    ++ optional useFdk "--enable-fdk-aac"
-    ++ optional stdenv.hostPlatform.isDarwin "--disable-xcode"
-    ++ optional stdenv.hostPlatform.isx86 "--harden";
+  env.NIX_LDFLAGS = "-lx265";
 
-    # NOTE: 2018-12-27: Check NixOS HandBrake test if changing
-    env.NIX_LDFLAGS = toString [
-      "-lx265"
-    ];
+  # meson and ninja only build the GTK subproject
+  dontUseMesonConfigure = true;
+  dontUseMesonInstall = true;
+  dontUseNinjaBuild = true;
+  dontUseNinjaInstall = true;
 
-    # meson/ninja are used only for the subprojects, not the toplevel
-    dontUseMesonConfigure = true;
-    dontUseMesonInstall = true;
-    dontUseNinjaBuild = true;
-    dontUseNinjaInstall = true;
+  makeFlags = [ "--directory=build" ];
 
-    makeFlags = [ "--directory=build" ];
+  passthru = {
+    inherit ffmpeg-hb x265-hb;
 
-    passthru = {
-      # for convenience
-      inherit ffmpeg-hb x265-hb;
-
-      tests.basic-conversion =
+    tests = {
+      basic-conversion =
         let
           # Big Buck Bunny example, licensed under CC Attribution 3.0.
           testMkv = fetchurl {
@@ -361,7 +263,7 @@ let
             hash = "sha256-CZajCf8glZELnTDVJTsETWNxVCl9330L2n863t9a3cE=";
           };
         in
-        runCommand "${pname}-${version}-basic-conversion" { nativeBuildInputs = [ self ]; } ''
+        runCommand "${finalAttrs.pname}-${version}-basic-conversion" { nativeBuildInputs = [ finalAttrs.finalPackage ]; } ''
           mkdir -p $out
           cd $out
           HandBrakeCLI -i ${testMkv} -o test.mp4 -e x264 -q 20 -B 160
@@ -370,32 +272,31 @@ let
           test -e test.mkv
         '';
 
-      tests.version = testers.testVersion {
-        package = self;
+      version = testers.testVersion {
+        package = finalAttrs.finalPackage;
         command = "HandBrakeCLI --version";
       };
     };
-
-    meta = {
-      homepage = "https://handbrake.fr/";
-      description = "Tool for converting video files and ripping DVDs";
-      longDescription = ''
-        Tool for converting and remuxing video files
-        into selection of modern and widely supported codecs
-        and containers. Very versatile and customizable.
-        Package provides:
-        CLI - `HandbrakeCLI`
-        GTK GUI - `ghb`
-      '';
-      license = lib.licenses.gpl2Only;
-      maintainers = with lib.maintainers; [
-        Anton-Latukha
-        wmertens
-      ];
-      mainProgram = "HandBrakeCLI";
-      platforms = with lib.platforms; unix;
-      broken = stdenv.hostPlatform.isDarwin; # https://github.com/NixOS/nixpkgs/pull/297984#issuecomment-2016503434
-    };
   };
-in
-self
+
+  meta = {
+    homepage = "https://handbrake.fr/";
+    description = "Tool for converting video files and ripping DVDs";
+    longDescription = ''
+      Tool for converting and remuxing video files
+      into selection of modern and widely supported codecs
+      and containers. Very versatile and customizable.
+      Package provides:
+      CLI - `HandbrakeCLI`
+      GTK GUI - `ghb`
+    '';
+    license = lib.licenses.gpl2Only;
+    maintainers = with lib.maintainers; [
+      Anton-Latukha
+      wmertens
+    ];
+    mainProgram = "HandBrakeCLI";
+    platforms = with lib.platforms; unix;
+    broken = stdenv.hostPlatform.isDarwin; # https://github.com/NixOS/nixpkgs/pull/297984#issuecomment-2016503434
+  };
+})
