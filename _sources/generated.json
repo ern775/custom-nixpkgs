@@ -190,12 +190,12 @@
             "name": null,
             "owner": "HandBrake",
             "repo": "HandBrake",
-            "rev": "1.11.2",
-            "sha256": "sha256-f4kBFeW1yVFLlXGAimWsZx+9PKlgR6xrXUZG+CBh28A=",
+            "rev": "1.12.0",
+            "sha256": "sha256-ze0vYDqnyNk+rrN6GaycY9SL8LUJcAI+YWLcked7GPs=",
             "sparseCheckout": [],
             "type": "github"
         },
-        "version": "1.11.2"
+        "version": "1.12.0"
     },
     "handbrake-rev": {
         "cargoLock": null,

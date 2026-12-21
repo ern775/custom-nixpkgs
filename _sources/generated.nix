@@ -107,13 +107,13 @@
   };
   handbrake = {
     pname = "handbrake";
-    version = "1.11.2";
+    version = "1.12.0";
     src = fetchFromGitHub {
       owner = "HandBrake";
       repo = "HandBrake";
-      rev = "1.11.2";
+      rev = "1.12.0";
       fetchSubmodules = false;
-      sha256 = "sha256-f4kBFeW1yVFLlXGAimWsZx+9PKlgR6xrXUZG+CBh28A=";
+      sha256 = "sha256-ze0vYDqnyNk+rrN6GaycY9SL8LUJcAI+YWLcked7GPs=";
     };
   };
   handbrake-rev = {
