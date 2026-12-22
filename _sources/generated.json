@@ -41,6 +41,21 @@
         },
         "version": "e97bb6354e4366c0d97121bedec19d536323108d"
     },
+    "aia-chaser": {
+        "cargoLock": null,
+        "date": null,
+        "extract": null,
+        "name": "aia-chaser",
+        "passthru": null,
+        "pinned": false,
+        "src": {
+            "name": null,
+            "sha256": "sha256-6ll4WoI2hTWkQTSgz5Q/9iU41aLQ6FXDvpxbULxCH+Q=",
+            "type": "url",
+            "url": "https://files.pythonhosted.org/packages/py3/a/aia_chaser/aia_chaser-3.6.1-py3-none-any.whl"
+        },
+        "version": "3.6.1"
+    },
     "bevy-gamestation": {
         "cargoLock": null,
         "date": "2026-05-19",
@@ -118,6 +133,21 @@
             "type": "github"
         },
         "version": "99bd638f167a0f72f3a3a7a60fe3a252dd388402"
+    },
+    "flask-themes2": {
+        "cargoLock": null,
+        "date": null,
+        "extract": null,
+        "name": "flask-themes2",
+        "passthru": null,
+        "pinned": false,
+        "src": {
+            "name": null,
+            "sha256": "sha256-HPgxD5emYXoRzaP8t4dQGKS79aXBc7wtyheRTRv3Jtw=",
+            "type": "url",
+            "url": "https://files.pythonhosted.org/packages/py3/f/flask_themes2/flask_themes2-2.0.0-py3-none-any.whl"
+        },
+        "version": "2.0.0"
     },
     "ge-proton": {
         "cargoLock": null,
@@ -296,6 +326,21 @@
         },
         "version": "50639"
     },
+    "mini-racer": {
+        "cargoLock": null,
+        "date": null,
+        "extract": null,
+        "name": "mini-racer",
+        "passthru": null,
+        "pinned": false,
+        "src": {
+            "name": null,
+            "sha256": "sha256-zfOgiOE2PxamlSiPiCq/drNwW44d8hQYIIuH7QEAN6Q=",
+            "type": "url",
+            "url": "https://files.pythonhosted.org/packages/py3/m/mini_racer/mini_racer-0.14.1-py3-none-manylinux_2_27_x86_64.whl"
+        },
+        "version": "0.14.1"
+    },
     "mpv-prism-darwin-arm64": {
         "cargoLock": null,
         "date": null,
@@ -401,6 +446,27 @@
             "url": "https://github.com/CachyOS/proton-cachyos/releases/download/cachyos-11.0-20261204-slr/proton-cachyos-11.0-20261204-slr-x86_64_v3.tar.xz"
         },
         "version": "cachyos-11.0-20261204-slr"
+    },
+    "pyload": {
+        "cargoLock": null,
+        "date": "2026-12-20",
+        "extract": null,
+        "name": "pyload",
+        "passthru": null,
+        "pinned": false,
+        "src": {
+            "deepClone": false,
+            "fetchSubmodules": false,
+            "leaveDotGit": false,
+            "name": null,
+            "owner": "pyload",
+            "repo": "pyload",
+            "rev": "daaeaeb846522104ffb83d31da233ad9e5e5fb32",
+            "sha256": "sha256-PCepdBHz6fbQVSHyfljnjmXeHOWoq6ziOLAQZCp0WAk=",
+            "sparseCheckout": [],
+            "type": "github"
+        },
+        "version": "daaeaeb846522104ffb83d31da233ad9e5e5fb32"
     },
     "seanime": {
         "cargoLock": null,

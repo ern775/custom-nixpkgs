@@ -30,6 +30,14 @@
     };
     date = "2026-11-11";
   };
+  aia-chaser = {
+    pname = "aia-chaser";
+    version = "3.6.1";
+    src = fetchurl {
+      url = "https://files.pythonhosted.org/packages/py3/a/aia_chaser/aia_chaser-3.6.1-py3-none-any.whl";
+      sha256 = "sha256-6ll4WoI2hTWkQTSgz5Q/9iU41aLQ6FXDvpxbULxCH+Q=";
+    };
+  };
   bevy-gamestation = {
     pname = "bevy-gamestation";
     version = "c74ec0ed3954bdc80e1ea92ed9b72a650742d533";
@@ -72,6 +80,14 @@
       sha256 = "sha256-qfwJn6JEe2GFaSluaS0sK69O8nh2SoQH+XvBDMElKec=";
     };
     date = "2026-02-13";
+  };
+  flask-themes2 = {
+    pname = "flask-themes2";
+    version = "2.0.0";
+    src = fetchurl {
+      url = "https://files.pythonhosted.org/packages/py3/f/flask_themes2/flask_themes2-2.0.0-py3-none-any.whl";
+      sha256 = "sha256-HPgxD5emYXoRzaP8t4dQGKS79aXBc7wtyheRTRv3Jtw=";
+    };
   };
   ge-proton = {
     pname = "ge-proton";
@@ -170,6 +186,14 @@
       sha256 = "sha256-OIodAo5ly8Y5M6d43bySZ8FOfnhYOJzjGhC+cwit60A=";
     };
   };
+  mini-racer = {
+    pname = "mini-racer";
+    version = "0.14.1";
+    src = fetchurl {
+      url = "https://files.pythonhosted.org/packages/py3/m/mini_racer/mini_racer-0.14.1-py3-none-manylinux_2_27_x86_64.whl";
+      sha256 = "sha256-zfOgiOE2PxamlSiPiCq/drNwW44d8hQYIIuH7QEAN6Q=";
+    };
+  };
   mpv-prism-darwin-arm64 = {
     pname = "mpv-prism-darwin-arm64";
     version = "0.1.10";
@@ -228,6 +252,18 @@
       url = "https://github.com/CachyOS/proton-cachyos/releases/download/cachyos-11.0-20261204-slr/proton-cachyos-11.0-20261204-slr-x86_64_v3.tar.xz";
       sha256 = "sha256-h11fT9gq/J8KEnAHMJL9hIVeMry3tIl59uTrLK+4cuk=";
     };
+  };
+  pyload = {
+    pname = "pyload";
+    version = "daaeaeb846522104ffb83d31da233ad9e5e5fb32";
+    src = fetchFromGitHub {
+      owner = "pyload";
+      repo = "pyload";
+      rev = "daaeaeb846522104ffb83d31da233ad9e5e5fb32";
+      fetchSubmodules = false;
+      sha256 = "sha256-PCepdBHz6fbQVSHyfljnjmXeHOWoq6ziOLAQZCp0WAk=";
+    };
+    date = "2026-12-20";
   };
   seanime = {
     pname = "seanime";

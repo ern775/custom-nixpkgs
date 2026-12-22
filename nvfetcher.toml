@@ -111,3 +111,20 @@ x.binary = true
 [victus-control]
 src.git = "https://github.com/Vilez0/victus-control"
 fetch.github = "Vilez0/victus-control"
+
+[pyload]
+src.git = "https://github.com/pyload/pyload"
+src.branch = "develop"
+fetch.github = "pyload/pyload"
+
+[aia-chaser]
+src.pypi = "aia_chaser"
+fetch.url = "https://files.pythonhosted.org/packages/py3/a/aia_chaser/aia_chaser-$ver-py3-none-any.whl"
+
+[flask-themes2]
+src.pypi = "flask_themes2"
+fetch.url = "https://files.pythonhosted.org/packages/py3/f/flask_themes2/flask_themes2-$ver-py3-none-any.whl"
+
+[mini-racer]
+src.pypi = "mini_racer"
+fetch.url = "https://files.pythonhosted.org/packages/py3/m/mini_racer/mini_racer-$ver-py3-none-manylinux_2_27_x86_64.whl"
