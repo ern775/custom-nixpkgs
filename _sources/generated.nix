@@ -55,10 +55,10 @@
   };
   dw-proton = {
     pname = "dw-proton";
-    version = "11.0-19";
+    version = "11.0-20";
     src = fetchurl {
-      url = "https://dawn.wine/dawn-winery/dwproton/releases/download/dwproton-11.0-19/dwproton-11.0-19-x86_64.tar.xz";
-      sha256 = "sha256-4Wqnzm5Rh1HheTGRtztIU3WExtorJnwTDSOvv1NV50s=";
+      url = "https://dawn.wine/dawn-winery/dwproton/releases/download/dwproton-11.0-20/dwproton-11.0-20-x86_64.tar.xz";
+      sha256 = "sha256-FmdHp5LhgDDHYp2V8GN+4PB+Rn5SKQyvyFjXE9bl2TQ=";
     };
   };
   excalibur-wmi = {
