@@ -255,15 +255,15 @@
   };
   pyload = {
     pname = "pyload";
-    version = "daaeaeb846522104ffb83d31da233ad9e5e5fb32";
+    version = "e95c333438213080715ad55cdeaa51fe23e176e1";
     src = fetchFromGitHub {
       owner = "pyload";
       repo = "pyload";
-      rev = "daaeaeb846522104ffb83d31da233ad9e5e5fb32";
+      rev = "e95c333438213080715ad55cdeaa51fe23e176e1";
       fetchSubmodules = false;
-      sha256 = "sha256-PCepdBHz6fbQVSHyfljnjmXeHOWoq6ziOLAQZCp0WAk=";
+      sha256 = "sha256-D6hthzmaCp9FJyfwKzlNKV8R9+2V9x5EqHHHtpzrA2U=";
     };
-    date = "2026-12-20";
+    date = "2026-12-22";
   };
   seanime = {
     pname = "seanime";
