@@ -91,12 +91,12 @@
             "name": null,
             "owner": "digimezzo",
             "repo": "dopamine",
-            "rev": "v3.0.13",
-            "sha256": "sha256-3Llxe2UXJip+5Y/tziUFtQU8l/yOubUcyHE/uhaVnKI=",
+            "rev": "v3.0.14",
+            "sha256": "sha256-od1o6kGdJTiPxy0TIPDgDK+rrBxKyTv8XXLY/F9Hfqc=",
             "sparseCheckout": [],
             "type": "github"
         },
-        "version": "v3.0.13"
+        "version": "v3.0.14"
     },
     "dw-proton": {
         "cargoLock": null,
