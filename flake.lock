@@ -1,17 +1,5 @@
 {
   "nodes": {
-    "empty": {
-      "flake": false,
-      "locked": {
-        "narHash": "sha256-d6xi4mKdjkX2JFicDIv5niSzpyI0m/Hnm8GGAIU04kY=",
-        "type": "file",
-        "url": "file:///dev/null"
-      },
-      "original": {
-        "type": "file",
-        "url": "file:///dev/null"
-      }
-    },
     "flake-utils": {
       "inputs": {
         "systems": "systems"
@@ -79,11 +67,11 @@
         ]
       },
       "locked": {
-        "lastModified": 1797673533,
-        "narHash": "sha256-xO/uKy7whU40GEfYwSHvMkmI3sIZC6Etl0Qp1yXi0mk=",
+        "lastModified": 1798106780,
+        "narHash": "sha256-QlDRJ5oiFCAgZodY1q+TxGRIPWSTBn8DZgQaLZXgfSQ=",
         "owner": "ern775",
         "repo": "nixon-umu",
-        "rev": "4490b56c7e7fa0261b42b20aafbd6783921733eb",
+        "rev": "db8dd7fec556aa8494cb213e9364eeb45989ad04",
         "type": "github"
       },
       "original": {
@@ -113,8 +101,7 @@
         "niri-icc": "niri-icc",
         "niri-icclaude": "niri-icclaude",
         "nixon-umu": "nixon-umu",
-        "nixpkgs": "nixpkgs",
-        "tack": "tack"
+        "nixpkgs": "nixpkgs"
       }
     },
     "systems": {
@@ -129,31 +116,6 @@
       "original": {
         "owner": "nix-systems",
         "repo": "default",
-        "type": "github"
-      }
-    },
-    "tack": {
-      "inputs": {
-        "empty": "empty",
-        "fenix": [
-          "tack",
-          "empty"
-        ],
-        "nixpkgs": [
-          "nixpkgs"
-        ]
-      },
-      "locked": {
-        "lastModified": 1798073937,
-        "narHash": "sha256-yZVYImOOEbgE+R0eVZ8Jo6p0sXH6d8xzPOUE+qi5kZI=",
-        "owner": "manic-systems",
-        "repo": "tack",
-        "rev": "8ba4e3b070cd9fdbf86cb5f262159a38121b2dc2",
-        "type": "github"
-      },
-      "original": {
-        "owner": "manic-systems",
-        "repo": "tack",
         "type": "github"
       }
     }
