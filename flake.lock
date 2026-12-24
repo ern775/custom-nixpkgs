@@ -144,11 +144,11 @@
         ]
       },
       "locked": {
-        "lastModified": 1797867960,
-        "narHash": "sha256-t7rEsteYsjubqro0/5aRFT97Ny4NQu4LDlp8VP88oLs=",
+        "lastModified": 1798073937,
+        "narHash": "sha256-yZVYImOOEbgE+R0eVZ8Jo6p0sXH6d8xzPOUE+qi5kZI=",
         "owner": "manic-systems",
         "repo": "tack",
-        "rev": "1b6636b17927411eb72786824c9af72eccc380fc",
+        "rev": "8ba4e3b070cd9fdbf86cb5f262159a38121b2dc2",
         "type": "github"
       },
       "original": {
