@@ -10,10 +10,6 @@
       url = "github:blghnks/niri";
       inputs.nixpkgs.follows = "nixpkgs";
     };
-    tack = {
-      url = "github:manic-systems/tack";
-      inputs.nixpkgs.follows = "nixpkgs";
-    };
     nixon-umu = {
       url = "github:ern775/nixon-umu";
       inputs.nixpkgs.follows = "nixpkgs";
