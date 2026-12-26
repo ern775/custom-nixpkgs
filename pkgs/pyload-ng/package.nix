@@ -32,9 +32,16 @@ let
     nativeBuildInputs = [ autoPatchelfHook ];
     buildInputs = [ stdenv.cc.cc.lib ];
   };
+
+  flask-session = python3Packages.flask-session.overridePythonAttrs (old: {
+    postPatch = (old.postPatch or "") + ''
+      substituteInPlace pyproject.toml \
+        --replace-fail "flit_core<4" "flit_core"
+    '';
+  });
 in
 python3Packages.buildPythonApplication {
-  pname = "pyload";
+  pname = "pyload-ng";
   version = "0.5.0b3-unstable-${sources.pyload.date}";
   inherit (sources.pyload) src;
   pyproject = true;
@@ -49,6 +56,7 @@ python3Packages.buildPythonApplication {
     aia-chaser
     flask-themes2
     mini-racer
+    flask-session
   ]
   ++ (with python3Packages; [
     beautifulsoup4
@@ -63,7 +71,6 @@ python3Packages.buildPythonApplication {
     flask-babel
     flask-caching
     flask-compress
-    flask-session
     flask-wtf
     packaging
     pillow

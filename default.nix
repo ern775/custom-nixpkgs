@@ -76,7 +76,7 @@ rec {
   # proton-ge-bin = pkgs.callPackage ./pkgs/proton-ge-bin/package.nix {
   #   source = nvSources.proton-ge-bin;
   # };
-  pyload = pkgs.callPackage ./pkgs/pyload/package.nix { sources = nvSources; };
+  pyload-ng = pkgs.callPackage ./pkgs/pyload-ng/package.nix { sources = nvSources; };
   seanime = pkgs.callPackage ./pkgs/seanime/package.nix {
     source = nvSources.seanime;
     vendorHash = vendorHashes.seanime;
