@@ -278,10 +278,10 @@
   };
   seanime-bin-canary = {
     pname = "seanime-bin-canary";
-    version = "3.10.5";
+    version = "3.10.6";
     src = fetchurl {
-      url = "https://seanime.app/api/updates/nightly/seanime-denshi-3.10.5_Linux_x86_64.AppImage";
-      sha256 = "sha256-Gc7HIErkrCHuTiJLklcIKbBs8m5TeEOT/Z6Ls/WMCj4=";
+      url = "https://seanime.app/api/updates/nightly/seanime-denshi-3.10.6_Linux_x86_64.AppImage";
+      sha256 = "sha256-rGrKNSKWtXTUa4dvs1YJv4w4PbtxpMXCOPdr68sJHWg=";
     };
   };
   victus-control = {
