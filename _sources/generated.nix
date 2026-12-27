@@ -267,13 +267,13 @@
   };
   seanime = {
     pname = "seanime";
-    version = "v3.10.5";
+    version = "v3.10.6";
     src = fetchFromGitHub {
       owner = "5rahim";
       repo = "seanime";
-      rev = "v3.10.5";
+      rev = "v3.10.6";
       fetchSubmodules = false;
-      sha256 = "sha256-UBHHFP64HFrTwf3rIxj+YZltUIPj+iTGaXXHFXZPMHU=";
+      sha256 = "sha256-MFvkAySnXbiM4hVUMvGOogu164dGs8lPHEV/z13Dqw8=";
     };
   };
   seanime-bin-canary = {
