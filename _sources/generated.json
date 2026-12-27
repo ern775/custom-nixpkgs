@@ -482,12 +482,12 @@
             "name": null,
             "owner": "5rahim",
             "repo": "seanime",
-            "rev": "v3.10.5",
-            "sha256": "sha256-UBHHFP64HFrTwf3rIxj+YZltUIPj+iTGaXXHFXZPMHU=",
+            "rev": "v3.10.6",
+            "sha256": "sha256-MFvkAySnXbiM4hVUMvGOogu164dGs8lPHEV/z13Dqw8=",
             "sparseCheckout": [],
             "type": "github"
         },
-        "version": "v3.10.5"
+        "version": "v3.10.6"
     },
     "seanime-bin-canary": {
         "cargoLock": null,
