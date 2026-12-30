@@ -2,6 +2,10 @@
   description = "nixon pkgs";
   inputs = {
     nixpkgs.url = "github:NixOS/nixpkgs/nixos-unstable";
+    ncro = {
+      url = "github:manic-systems/ncro/v2.5.0";
+      inputs.nixpkgs.follows = "nixpkgs";
+    };
     niri-icc = {
       url = "github:gonzalezerik/niri/erikg-hdr";
       inputs.nixpkgs.follows = "nixpkgs";

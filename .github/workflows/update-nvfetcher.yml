@@ -34,6 +34,8 @@ jobs:
           restore-keys: nvfetcher-
 
       - name: Update each package as its own commit
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
         run: |
           mkdir -p /tmp/nvfetcher-changes
           touch /tmp/nvfetcher-failures
@@ -66,6 +68,12 @@ jobs:
               git commit -F "$changes_file"
             fi
           done
+
+          nix run nixpkgs#flake-edit -- --non-interactive update
+          if ! git diff --quiet flake.nix; then
+            echo "flake: bump release pins" > /tmp/nvfetcher-changes/flake-inputs
+            git commit -F /tmp/nvfetcher-changes/flake-inputs flake.nix flake.lock
+          fi
 
           cat /tmp/nvfetcher-changes/* > /tmp/nvfetcher-changes-all 2>/dev/null || true
           touch /tmp/nvfetcher-changes-all

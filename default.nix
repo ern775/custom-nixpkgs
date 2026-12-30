@@ -61,6 +61,7 @@ rec {
       aarch64-darwin = nvSources.mpv-prism-darwin-arm64;
     };
   };
+  ncro = inputs.ncro.packages.${system}.default;
   nero-umu = pkgs.callPackage ./pkgs/nero-umu/package.nix { source = nvSources.nero-umu; };
   niri-icc = inputs.niri-icc.packages.${system}.default;
   niri-icclaude = inputs.niri-icclaude.packages.${system}.default;
