@@ -304,12 +304,12 @@
             "name": null,
             "owner": "nab138",
             "repo": "iloader",
-            "rev": "v2.4.8",
-            "sha256": "sha256-1Uzfmy5ot+/l/XF940VZ6Xi2GWTNXIQF4avuC74/UM0=",
+            "rev": "v2.4.9",
+            "sha256": "sha256-0ydSpQESOdyj2ukm40CQQ01U5ADXFQbRy9TkYDzdxsI=",
             "sparseCheckout": [],
             "type": "github"
         },
-        "version": "v2.4.8"
+        "version": "v2.4.9"
     },
     "jdownloader2": {
         "cargoLock": null,
