@@ -7,6 +7,7 @@
   fetchurl,
   makeWrapper,
   jre,
+  ffmpeg,
 }:
 stdenv.mkDerivation (finalAttrs: {
   pname = "jdownloader2";
@@ -36,6 +37,7 @@ stdenv.mkDerivation (finalAttrs: {
 
   startScript = writeShellApplication {
     name = finalAttrs.pname;
+    runtimeInputs = [ ffmpeg ];
     text = ''
       function isRoot() {
       	if [ "$(id -u)" -eq "0" ]; then
